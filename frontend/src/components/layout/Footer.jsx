@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import { Mail, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { COMPANY_INFO } from "../../lib/data.js";
+import { assetUrl } from "../../lib/api.js";
 
 const SOCIAL_LINKS = [
   {
@@ -115,7 +116,7 @@ export default function Footer() {
                 }}
               >
                 <img
-                  src="/images/brand/ismicon.jpeg"
+                  src={assetUrl("/images/brand/ismicon.jpeg")}
                   alt="ISM Data Technology"
                   className="object-contain w-full h-full"
                 />

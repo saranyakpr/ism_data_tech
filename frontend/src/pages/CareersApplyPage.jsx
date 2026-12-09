@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import ApplicationForm from "../components/careers/ApplicationForm.jsx";
+import { apiUrl } from "../lib/api.js";
 
 export default function CareersApplyPage() {
   const [searchParams] = useSearchParams();
@@ -12,7 +13,7 @@ export default function CareersApplyPage() {
   useEffect(() => {
     async function loadJobs() {
       try {
-        const res = await fetch("/api/jobs");
+        const res = await fetch(apiUrl("/api/jobs"));
         if (!res.ok) throw new Error("Failed to load jobs");
         const data = await res.json();
         setJobs(data.jobs || []);

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { BriefcaseBusiness, LayoutDashboard, LogOut, Menu, Users, X, Images } from "lucide-react";
 import { safeAdminFetch } from "../../lib/admin-fetch.js";
+import { assetUrl } from "../../lib/api.js";
 const navigation = [
     { href: "/admin/careers", label: "Dashboard", Icon: LayoutDashboard },
     { href: "/admin/careers/jobs", label: "Job Openings", Icon: BriefcaseBusiness },
@@ -38,7 +39,7 @@ const navigate = useNavigate();
       <aside className={`admin-sidebar ${mobileSidebarOpen ? "admin-sidebar-open" : ""}`}>
         <div className="admin-brand">
           <img
-  src="/images/brand/ismicon.jpeg"
+  src={assetUrl("/images/brand/ismicon.jpeg")}
   alt="ISM Data Technology"
   width={32}
   height={53}
@@ -85,7 +86,7 @@ const navigate = useNavigate();
 
             <div className="admin-mobile-brand">
               <img
-  src="/images/brand/ismicon.jpeg"
+  src={assetUrl("/images/brand/ismicon.jpeg")}
   alt=""
   aria-hidden="true"
   width={20}

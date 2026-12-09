@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Mail } from "lucide-react";
+import { assetUrl, apiUrl } from "../../lib/api.js";
 export default function AdminLogin() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -13,7 +14,7 @@ export default function AdminLogin() {
         setError("");
         setIsSubmitting(true);
         try {
-            const response = await fetch("/api/admin/auth/login", {
+            const response = await fetch(apiUrl("/api/admin/auth/login"), {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
@@ -39,7 +40,7 @@ export default function AdminLogin() {
       <section className="admin-login-card" aria-labelledby="admin-login-heading">
         <div className="text-center mb-8">
           <img
-  src="/images/brand/ismicon.jpeg"
+  src={assetUrl("/images/brand/ismicon.jpeg")}
   alt="ISM Data Technology"
   width={58}
   height={96}

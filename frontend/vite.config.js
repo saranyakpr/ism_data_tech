@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   plugins: [react()],
+  // GitHub Pages serves the site at https://niranjana221105.github.io/ISM/
+  // so all asset URLs must be prefixed with /ISM/.
+  base: "/ISM/",
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

@@ -8,6 +8,7 @@
  */
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { apiUrl } from "../../lib/api.js";
 
 export default function AdminGuard({ children }) {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ export default function AdminGuard({ children }) {
     // We use the overview endpoint as a lightweight session probe — it is
     // already protected by requireAdmin middleware and returns 401 when the
     // cookie is absent or expired.
-    fetch("/api/admin/overview", {
+    fetch(apiUrl("/api/admin/overview"), {
       method: "GET",
       cache: "no-store",
       credentials: "include",

@@ -14,7 +14,9 @@
  *  - response.ok is false (throws with the server's error message if present)
  */
 export async function safeAdminFetch(url, options = {}) {
-  const response = await fetch(url, {
+  // Route through the configured API base (empty locally — Vite proxy handles it)
+  const { apiUrl } = await import("./api.js");
+  const response = await fetch(apiUrl(url), {
     credentials: "include",
     ...options,
   });
