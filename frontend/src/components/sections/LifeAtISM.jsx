@@ -2,6 +2,7 @@ import { useState, useRef, useCallback, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ZoomIn, X } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { fadeUp, fadeLeft, vp } from "../../lib/motion.js";
+import { apiUrl, assetUrl } from "../../lib/api.js";
 
 const CATEGORY_ACCENT = {
   brainstorming: "#0055ff",
@@ -252,7 +253,7 @@ export default function LifeAtISM() {
   useEffect(() => {
     async function load() {
       try {
-        const res = await fetch("/api/life-at-ism");
+        const res = await fetch(apiUrl("/api/life-at-ism"));
         if (!res.ok) throw new Error("API error");
         const data = await res.json();
         const photos = (data.photos ?? []).map((p) => ({
@@ -261,7 +262,11 @@ export default function LifeAtISM() {
           caption: p.caption ?? "",
           category: p.category,
           categoryLabel: CATEGORY_LABEL[p.category] ?? p.category,
-          src: p.image_url,
+          // Legacy photos: image_url is a /images/... static asset (needs base prefix).
+          // Uploaded photos: image_url is an /api/... endpoint (needs API base).
+          src: /^\/api\//.test(p.image_url ?? "")
+            ? apiUrl(p.image_url)
+            : assetUrl(p.image_url ?? ""),
           accent: CATEGORY_ACCENT[p.category] ?? "#0055ff",
         }));
         setItems(photos);

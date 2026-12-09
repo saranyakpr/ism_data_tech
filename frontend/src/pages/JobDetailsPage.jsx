@@ -10,6 +10,7 @@ import {
   Monitor,
 } from "lucide-react";
 import { EMPLOYMENT_TYPE_LABELS, WORK_MODE_LABELS } from "../lib/jobs.js";
+import { apiUrl } from "../lib/api.js";
 
 export default function JobDetailsPage() {
   const { id } = useParams();
@@ -25,7 +26,7 @@ export default function JobDetailsPage() {
 
     async function loadJob() {
       try {
-        const res = await fetch(`/api/jobs/${id}`);
+        const res = await fetch(apiUrl(`/api/jobs/${id}`));
         if (res.status === 404) {
           setStatus("notfound");
           return;

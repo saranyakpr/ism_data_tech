@@ -9,6 +9,7 @@ import {
   vp,
 } from "../../lib/motion.js";
 import { TIMELINE, COMPANY_INFO } from "../../lib/data.js";
+import { assetUrl } from "../../lib/api.js";
 
 
 function About() {
@@ -212,7 +213,7 @@ function About() {
                   }}
                 >
                   <img
-                    src="/images/brand/ismicon.jpeg"
+                    src={assetUrl("/images/brand/ismicon.jpeg")}
                     alt="ISM Data Technology"
                     className="absolute inset-0 w-full h-full object-contain"
                   />
@@ -365,7 +366,7 @@ function About() {
                   }}
                 >
                   <img
-                    src="/images/team/founder.jpeg"
+                    src={assetUrl("/images/team/founder.jpeg")}
                     alt="Mr. Muthu Kulathur — Founder & CEO of ISM Data Technology"
                     className="absolute inset-0 w-full h-full object-contain"
                   />

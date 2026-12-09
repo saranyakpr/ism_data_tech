@@ -4,6 +4,7 @@ import { ArrowRight, Users, Heart, Star, Sparkles } from "lucide-react";
 import LifeAtISM from "../components/sections/LifeAtISM.jsx";
 import CTA from "../components/sections/CTA.jsx";
 import { fadeLeft, stagger, item, vp } from "../lib/motion.js";
+import { assetUrl } from "../lib/api.js";
 
 const PILLARS = [
   { icon: Users,    label: "Collaborative Team" },

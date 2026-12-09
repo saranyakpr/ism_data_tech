@@ -6,6 +6,7 @@ import { z } from "zod";
 import { motion } from "framer-motion";
 import { Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { OTHER_SERVICE_OPTION, SERVICES } from "../../lib/data.js";
+import { apiUrl } from "../../lib/api.js";
 const schema = z.object({
     name: z.string().min(2, "Name must be at least 2 characters"),
     company: z.string().optional(),
@@ -35,7 +36,7 @@ export default function ContactForm() {
         setStatus("loading");
         setErr("");
         try {
-            const res = await fetch("/api/contact", {
+            const res = await fetch(apiUrl("/api/contact"), {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(data),

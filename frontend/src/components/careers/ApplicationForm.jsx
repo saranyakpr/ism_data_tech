@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion } from "framer-motion";
 import { Send, CheckCircle, AlertCircle, Loader2, Upload } from "lucide-react";
+import { apiUrl } from "../../lib/api.js";
 const MAX_FILE = 5 * 1024 * 1024;
 const ALLOWED = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
 const schema = z.object({
@@ -68,7 +69,7 @@ export default function ApplicationForm({ jobs, initialJobId, }) {
         setStatus("loading");
         setErr("");
         try {
-            const res = await fetch("/api/careers/apply", {
+            const res = await fetch(apiUrl("/api/careers/apply"), {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ ...data, resumeData, resumeName: fileName }),

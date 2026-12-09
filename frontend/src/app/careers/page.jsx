@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import BackToTop from "@/components/ui/BackToTop";
 import JobListings from "@/components/careers/JobListings";
+import { apiUrl } from "@/lib/api.js";
 
 import {
   ArrowRight,
@@ -28,7 +29,7 @@ function PublishedJobListings() {
   useEffect(() => {
     async function loadJobs() {
       try {
-        const response = await fetch("/api/jobs");
+        const response = await fetch(apiUrl("/api/jobs"));
 
         if (!response.ok) {
           throw new Error("Unable to load available positions.");

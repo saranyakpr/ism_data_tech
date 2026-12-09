@@ -3,6 +3,7 @@ import { useState, useEffect, useSyncExternalStore } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { assetUrl } from "../../lib/api.js";
 
 
 const NAV = [
@@ -134,7 +135,7 @@ export default function Navbar() {
             }}
           >
             <img
-              src="/images/brand/ismicon.jpeg"
+              src={assetUrl("/images/brand/ismicon.jpeg")}
               alt="ISM Data Technology"
               className="object-contain w-full h-full"
             />
